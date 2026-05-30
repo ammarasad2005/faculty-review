@@ -318,6 +318,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                               })}
                               disabled={isPending}
                               className="shrink-0"
+                              aria-label="Delete review"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -336,6 +337,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     placeholder="Search faculty by name or department..."
+                    aria-label="Search faculty by name or department"
                     value={facultySearch}
                     onChange={(e) => setFacultySearch(e.target.value)}
                     className="pl-10"

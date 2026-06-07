@@ -53,6 +53,7 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Toggle theme"
                 onClick={toggleTheme}
                 className="bg-background/60 backdrop-blur-sm border-border/50 hover:bg-primary/10 hover:border-primary/30 transition-all"
               >

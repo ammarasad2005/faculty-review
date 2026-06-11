@@ -4,6 +4,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { StarRating } from './StarRating';
 import { useSubmitReview } from '@/hooks/useReviews';
 import { toast } from 'sonner';
+import { Loader2 } from 'lucide-react';
 
 interface ReviewFormProps {
   facultyId: string;
@@ -65,6 +66,7 @@ export function ReviewForm({ facultyId, facultyName }: ReviewFormProps) {
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="(Optional) Share your experience with this faculty member..."
+          aria-label="Review comment"
           className="min-h-[120px] resize-none rounded-xl border-border/50 bg-card/80 focus-visible:ring-primary/30 focus-visible:border-primary/50"
           maxLength={500}
         />
@@ -90,7 +92,14 @@ export function ReviewForm({ facultyId, facultyName }: ReviewFormProps) {
         disabled={isPending || rating === 0 || !isValidComment}
         className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-end border-0 shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 transition-all"
       >
-        {isPending ? 'Submitting...' : 'Submit Anonymous Review'}
+        {isPending ? (
+          <>
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Submitting...
+          </>
+        ) : (
+          'Submit Anonymous Review'
+        )}
       </Button>
 
       <p className="text-xs text-muted-foreground text-center">

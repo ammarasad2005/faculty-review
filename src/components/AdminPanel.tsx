@@ -312,6 +312,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                             <Button
                               variant="destructive"
                               size="icon"
+                              aria-label="Delete review"
                               onClick={() => setDeleteConfirmation({ 
                                 mode: 'single', 
                                 reviewId: review.id 
@@ -336,6 +337,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     placeholder="Search faculty by name or department..."
+                    aria-label="Search faculty"
                     value={facultySearch}
                     onChange={(e) => setFacultySearch(e.target.value)}
                     className="pl-10"

@@ -318,6 +318,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                               })}
                               disabled={isPending}
                               className="shrink-0"
+                              aria-label="Delete review"
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

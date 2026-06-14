@@ -65,6 +65,7 @@ export function ReviewForm({ facultyId, facultyName }: ReviewFormProps) {
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="(Optional) Share your experience with this faculty member..."
+          aria-label="Share your experience"
           className="min-h-[120px] resize-none rounded-xl border-border/50 bg-card/80 focus-visible:ring-primary/30 focus-visible:border-primary/50"
           maxLength={500}
         />

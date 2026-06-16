@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Trophy, Bell, LogIn, LogOut, Shield, Menu } from 'lucide-react';
+import type { User } from '@supabase/supabase-js';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -10,7 +11,7 @@ import {
 } from '@/components/ui/sheet';
 
 interface MobileMenuProps {
-  user: any;
+  user: User | null;
   isAdmin: boolean;
   onShowLogin: () => void;
   onShowAdmin: () => void;

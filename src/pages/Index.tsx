@@ -189,6 +189,7 @@ const Index = () => {
                     <Button
                       variant="outline"
                       size="sm"
+                      aria-label="Sort faculty"
                       className={`h-8 gap-1.5 rounded-xl border-border/50 bg-card/80 text-sm ${sortOrder !== 'none' ? 'border-primary/40 text-primary' : ''}`}
                     >
                       <ArrowUpDown className="h-3.5 w-3.5" />
@@ -251,7 +252,7 @@ const Index = () => {
                 
                 <span className="text-sm text-muted-foreground hidden sm:inline">Per page:</span>
                 <Select value={String(pageSize)} onValueChange={handlePageSizeChange}>
-                  <SelectTrigger className="w-[70px] h-8 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm">
+                  <SelectTrigger aria-label="Items per page" className="w-[70px] h-8 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl border-border/50 bg-card/95 backdrop-blur-sm">

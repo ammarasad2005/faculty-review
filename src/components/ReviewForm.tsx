@@ -62,6 +62,7 @@ export function ReviewForm({ facultyId, facultyName }: ReviewFormProps) {
 
       <div>
         <Textarea
+          aria-label="Review comment"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="(Optional) Share your experience with this faculty member..."

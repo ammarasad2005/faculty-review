@@ -317,6 +317,7 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                                 reviewId: review.id 
                               })}
                               disabled={isPending}
+                              aria-label="Delete review"
                               className="shrink-0"
                             >
                               <Trash2 className="h-4 w-4" />

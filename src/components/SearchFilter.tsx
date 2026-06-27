@@ -32,6 +32,7 @@ export function SearchFilter({
         <Input
           type="text"
           placeholder="Search faculty by name..."
+          aria-label="Search faculty by name"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           className="pl-12 h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus-visible:ring-primary/30 focus-visible:border-primary/50 transition-all"
@@ -39,7 +40,7 @@ export function SearchFilter({
       </div>
       
       <Select value={selectedDepartment} onValueChange={onDepartmentChange}>
-        <SelectTrigger className="w-full sm:w-[280px] h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus:ring-primary/30">
+        <SelectTrigger aria-label="Filter by department" className="w-full sm:w-[280px] h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus:ring-primary/30">
           <SelectValue placeholder="All Departments" />
         </SelectTrigger>
         <SelectContent className="rounded-xl border-border/50 bg-card/95 backdrop-blur-sm">

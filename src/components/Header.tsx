@@ -54,6 +54,7 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
                 variant="outline"
                 size="icon"
                 onClick={toggleTheme}
+                aria-label="Toggle theme"
                 className="bg-background/60 backdrop-blur-sm border-border/50 hover:bg-primary/10 hover:border-primary/30 transition-all"
               >
                 <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -122,6 +123,7 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
                 variant="outline"
                 size="icon"
                 onClick={toggleTheme}
+                aria-label="Toggle theme"
                 className="bg-background/60 backdrop-blur-sm border-border/50"
               >
                 <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />

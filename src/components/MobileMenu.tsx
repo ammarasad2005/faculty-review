@@ -29,7 +29,7 @@ export function MobileMenu({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="shrink-0">
+        <Button variant="outline" size="icon" aria-label="Open menu" className="shrink-0">
           <Menu className="h-4 w-4" />
           <span className="sr-only">Open menu</span>
         </Button>

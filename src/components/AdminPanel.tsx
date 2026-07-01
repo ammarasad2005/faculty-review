@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { StarRating } from './StarRating';
 import { format } from 'date-fns';
-import { Trash2, Loader2, Search, AlertTriangle } from 'lucide-react';
+import { Trash2, Loader2, Search, AlertTriangle, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -336,10 +336,21 @@ export function AdminPanel({ open, onClose }: AdminPanelProps) {
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     placeholder="Search faculty by name or department..."
+                    aria-label="Search faculty by name or department"
                     value={facultySearch}
                     onChange={(e) => setFacultySearch(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 pr-10"
                   />
+                  {facultySearch && (
+                    <button
+                      type="button"
+                      onClick={() => setFacultySearch('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                      aria-label="Clear search"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
                 </div>
               </div>
               <ScrollArea className="max-h-[50vh]">

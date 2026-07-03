@@ -8,9 +8,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import type { User } from '@supabase/supabase-js';
 
 interface MobileMenuProps {
-  user: any;
+  user: User | null;
   isAdmin: boolean;
   onShowLogin: () => void;
   onShowAdmin: () => void;
@@ -29,7 +30,7 @@ export function MobileMenu({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon" className="shrink-0">
+        <Button variant="outline" size="icon" aria-label="Open menu" className="shrink-0">
           <Menu className="h-4 w-4" />
           <span className="sr-only">Open menu</span>
         </Button>

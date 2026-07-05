@@ -6,7 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Search } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 
 interface SearchFilterProps {
   searchQuery: string;
@@ -32,14 +32,25 @@ export function SearchFilter({
         <Input
           type="text"
           placeholder="Search faculty by name..."
+          aria-label="Search faculty by name"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="pl-12 h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus-visible:ring-primary/30 focus-visible:border-primary/50 transition-all"
+          className="pl-12 pr-10 h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus-visible:ring-primary/30 focus-visible:border-primary/50 transition-all"
         />
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => onSearchChange('')}
+            className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-7 h-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
+            aria-label="Clear search"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
       </div>
       
       <Select value={selectedDepartment} onValueChange={onDepartmentChange}>
-        <SelectTrigger className="w-full sm:w-[280px] h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus:ring-primary/30">
+        <SelectTrigger aria-label="Filter by department" className="w-full sm:w-[280px] h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus:ring-primary/30">
           <SelectValue placeholder="All Departments" />
         </SelectTrigger>
         <SelectContent className="rounded-xl border-border/50 bg-card/95 backdrop-blur-sm">

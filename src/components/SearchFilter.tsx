@@ -1,12 +1,12 @@
-import { Input } from '@/components/ui/input';
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Search } from 'lucide-react';
+} from "@/components/ui/select";
+import { Search } from "lucide-react";
 
 interface SearchFilterProps {
   searchQuery: string;
@@ -32,14 +32,18 @@ export function SearchFilter({
         <Input
           type="text"
           placeholder="Search faculty by name..."
+          aria-label="Search faculty"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           className="pl-12 h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus-visible:ring-primary/30 focus-visible:border-primary/50 transition-all"
         />
       </div>
-      
+
       <Select value={selectedDepartment} onValueChange={onDepartmentChange}>
-        <SelectTrigger className="w-full sm:w-[280px] h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus:ring-primary/30">
+        <SelectTrigger
+          aria-label="Filter by department"
+          className="w-full sm:w-[280px] h-11 rounded-xl border-border/50 bg-card/80 backdrop-blur-sm focus:ring-primary/30"
+        >
           <SelectValue placeholder="All Departments" />
         </SelectTrigger>
         <SelectContent className="rounded-xl border-border/50 bg-card/95 backdrop-blur-sm">

@@ -1,14 +1,24 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { GraduationCap, LogIn, LogOut, Shield, Trophy, Sun, Moon, Bell, Sparkles } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/contexts/AuthContext';
-import { LoginModal } from './LoginModal';
-import { AdminPanel } from './AdminPanel';
-import { RecentReviewsDialog } from './RecentReviewsDialog';
-import { MobileMenu } from './MobileMenu';
-import { ProcessedFaculty } from '@/hooks/useFacultyData';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  GraduationCap,
+  LogIn,
+  LogOut,
+  Shield,
+  Trophy,
+  Sun,
+  Moon,
+  Bell,
+  Sparkles,
+} from "lucide-react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/contexts/AuthContext";
+import { LoginModal } from "./LoginModal";
+import { AdminPanel } from "./AdminPanel";
+import { RecentReviewsDialog } from "./RecentReviewsDialog";
+import { MobileMenu } from "./MobileMenu";
+import { ProcessedFaculty } from "@/hooks/useFacultyData";
 
 interface HeaderProps {
   totalFaculty: number;
@@ -17,7 +27,12 @@ interface HeaderProps {
   onFacultyClick: (faculty: ProcessedFaculty) => void;
 }
 
-export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick }: HeaderProps) {
+export function Header({
+  totalFaculty,
+  totalDepartments,
+  faculty,
+  onFacultyClick,
+}: HeaderProps) {
   const { user, isAdmin, signOut } = useAuth();
   const { theme, setTheme } = useTheme();
   const [showLogin, setShowLogin] = useState(false);
@@ -25,7 +40,7 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
   const [showReviews, setShowReviews] = useState(false);
 
   const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (
@@ -39,7 +54,10 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
         <div className="container py-5 sm:py-7 relative z-10">
           {/* Top row: Logo + Nav buttons */}
           <div className="flex items-center justify-between gap-3">
-            <Link to="/" className="flex items-center gap-2.5 sm:gap-3 hover:opacity-90 transition-opacity min-w-0 group">
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 sm:gap-3 hover:opacity-90 transition-opacity min-w-0 group"
+            >
               <div className="p-2 sm:p-2.5 rounded-xl bg-gradient-to-br from-primary to-primary-end text-primary-foreground shadow-lg shadow-primary/30 shrink-0 group-hover:shadow-primary/50 group-hover:scale-105 transition-all duration-200">
                 <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
@@ -54,6 +72,7 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
                 variant="outline"
                 size="icon"
                 onClick={toggleTheme}
+                aria-label="Toggle theme"
                 className="bg-background/60 backdrop-blur-sm border-border/50 hover:bg-primary/10 hover:border-primary/30 transition-all"
               >
                 <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -122,6 +141,7 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
                 variant="outline"
                 size="icon"
                 onClick={toggleTheme}
+                aria-label="Toggle theme"
                 className="bg-background/60 backdrop-blur-sm border-border/50"
               >
                 <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
@@ -151,14 +171,15 @@ export function Header({ totalFaculty, totalDepartments, faculty, onFacultyClick
                 <span className="text-muted-foreground">Faculty</span>
               </div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/[0.08] border border-primary/20 text-sm">
-                <span className="font-bold text-primary">{totalDepartments}</span>
+                <span className="font-bold text-primary">
+                  {totalDepartments}
+                </span>
                 <span className="text-muted-foreground">Departments</span>
               </div>
             </div>
           </div>
         </div>
       </header>
-
 
       <LoginModal open={showLogin} onClose={() => setShowLogin(false)} />
       <AdminPanel open={showAdmin} onClose={() => setShowAdmin(false)} />
